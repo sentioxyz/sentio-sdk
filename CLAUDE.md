@@ -112,28 +112,8 @@ sentio build
 # Generate ABIs only
 sentio gen
 
-# Generate processor code using AI (run after sentio gen)
-sentio generate-processor --prompt "Track token transfers and calculate volume metrics"
-sentio gen-processor --prompt "Monitor staking events"  # Shorter alias
-
 # Run tests
 sentio test
-```
-
-### AI Processor Generation
-```bash
-# Generate processor code using Sentio AI service
-# Automatically uses contract info from sentio.yaml (run after sentio gen)
-sentio generate-processor --prompt "Track all token transfer events and calculate daily volume metrics"
-
-# Override specific parameters if needed
-sentio gen-processor --prompt "Monitor DEX swaps" --chain-id "1" --contract "0x123..." --project-name "dex-analytics"
-
-# The AI will:
-# - Analyze your contract ABI
-# - Generate production-ready processor code
-# - Include appropriate metrics and event logging
-# - Follow Sentio SDK best practices
 ```
 
 ### Deployment
@@ -201,9 +181,8 @@ When working with blockchain-specific code:
 
 1. **Contract ABIs**: Store in `abis/{chain}/` directories
 2. **Code Generation**: Run `sentio gen` to generate TypeScript bindings from ABIs
-3. **AI Processor Generation**: Use `sentio generate-processor --prompt "..."` to generate starter processor code with AI assistance
-4. **Processors**: Implement using chain-specific processor classes (or start with AI-generated code)
-5. **Testing**: Use chain-specific testing utilities from `packages/sdk/src/testing/`
+3. **Processors**: Implement using chain-specific processor classes
+4. **Testing**: Use chain-specific testing utilities from `packages/sdk/src/testing/`
 
 ## Debugging
 

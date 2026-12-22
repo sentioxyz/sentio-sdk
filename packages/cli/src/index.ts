@@ -10,7 +10,6 @@ import { createCompileCommand } from './commands/compile.js'
 import { createGraphCommand } from './commands/graph.js'
 import { createUploadCommand } from './commands/upload.js'
 import { createBuildCommand, createGenCommand } from './commands/build.js'
-import { createAiCommand } from './commands/ai.js'
 import { createDataCommand } from './commands/data.js'
 import { createProjectCommand } from './commands/project.js'
 import { createProcessorCommand } from './commands/processor.js'
@@ -49,7 +48,6 @@ program.addCommand(createGraphCommand())
 program.addCommand(createUploadCommand())
 program.addCommand(createBuildCommand())
 program.addCommand(createGenCommand())
-program.addCommand(createAiCommand())
 program.addCommand(createDataCommand())
 program.addCommand(createProjectCommand())
 program.addCommand(createProcessorCommand())
