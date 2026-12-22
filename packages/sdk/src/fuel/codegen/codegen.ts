@@ -1,6 +1,6 @@
 import fs, { readFileSync, writeFileSync } from 'fs'
 import chalk from 'chalk'
-import { AbiTypeGen, IFile, IFunction, ProgramTypeEnum } from '@fuel-ts/abi-typegen'
+import { AbiTypeGen, IFile, ProgramTypeEnum } from '@fuel-ts/abi-typegen'
 import { mkdirpSync } from 'mkdirp'
 import path from 'path'
 import { upperFirst } from './utils.js'
@@ -192,38 +192,6 @@ export class ${name}ProcessorTemplate extends FuelBaseProcessorTemplate<${name}>
   }
 
   return count
-}
-
-function genCallType(f: IFunction) {
-  const name = upperFirst(f.name)
-  const argMap: Record<string, string> = {}
-  const argTypes = f.attributes.inputs.split(',').map((t) => t.trim())
-  f.rawAbiFunction.inputs.forEach((input, idx) => {
-    argMap[input.name] = argTypes[idx]
-  })
-
-  return `
-  export class ${name}Call extends CallWithLogs<[${argTypes.join(', ')}], ${f.attributes.output}> {
-      declare args: [${argTypes.join(', ')}]
-      declare returnValue: ${f.attributes.output}
-      declare argsObject: {
-          ${Object.entries(argMap)
-            .map(([k, v]) => `${k}: ${v}`)
-            .join(', ')}
-      }
-      constructor(call: FuelCall) {
-        super(call)
-      }
-  }
-`
-}
-
-function genOnCallFunction(contractName: string, f: IFunction) {
-  const name = upperFirst(f.name)
-  return `
-  onCall${name}(handler: (call: ${contractName}.${name}Call, ctx: FuelContractContext<${contractName}>) => void | Promise<void>, handlerOptions?: HandlerOptions<FuelFetchConfig, ${contractName}.${name}Call>) {
-    return super.onCall('${f.name}', (call, ctx) => handler(new ${contractName}.${name}Call(call), ctx), handlerOptions)
-  }`
 }
 
 function collectImportedTypes(types: any[]): string[] {

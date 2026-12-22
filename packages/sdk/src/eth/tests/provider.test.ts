@@ -46,11 +46,11 @@ describe('QueuedStaticJsonRpcProvider', () => {
 
     const provider = getProvider() as any
     const params = ['y', 2n]
-    let result = await provider.send('eth_call', params)
+    await provider.send('eth_call', params)
     assert.equal(parentSend.mock.callCount(), total)
 
     // send again to verify #performCache was set correctly
-    result = await provider.send('eth_call', params)
+    await provider.send('eth_call', params)
     assert.equal(parentSend.mock.callCount(), total)
   })
 })

@@ -14,7 +14,6 @@ allowBuilds:
   bufferutil: false
   esbuild: true # downloads platform binary; required transitively by tsx
   protobufjs: false
-  unrs-resolver: true # napi platform binary for ESLint TS resolver
   utf-8-validate: false
 # Keep hoisting so transitive deps (e.g. @fuel-ts/*, superstruct, ix, tslib) resolve.
 shamefullyHoist: true

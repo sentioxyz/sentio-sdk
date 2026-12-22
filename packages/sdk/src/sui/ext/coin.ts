@@ -106,7 +106,6 @@ export async function getCoinInfoWithFallback(type: string, network?: SuiNetwork
       throw Error('Coin not existed ' + key)
     }
 
-    const parts = type.split(SPLITTER)
     return {
       type,
       symbol: meta.symbol,

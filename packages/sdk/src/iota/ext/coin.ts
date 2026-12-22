@@ -99,7 +99,6 @@ export async function getCoinInfoWithFallback(type: string, network?: IotaNetwor
       throw Error('Coin not existed ' + key)
     }
 
-    const parts = type.split(SPLITTER)
     return {
       type,
       symbol: meta.symbol,

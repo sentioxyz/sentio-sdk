@@ -11,8 +11,6 @@ import {
   LogHandlerConfigSchema,
   OnIntervalConfigSchema,
   PreparedData,
-  PreprocessResult,
-  PreprocessResultSchema,
   ProcessConfigResponse,
   ProcessResult,
   ProcessStreamResponse_Partitions,
@@ -532,12 +530,4 @@ class NoopContext extends EthContext {
   protected getContractName(): string {
     return ''
   }
-}
-
-function mergePreprocessResults(results: PreprocessResult[]): PreprocessResult {
-  const res = create(PreprocessResultSchema, { ethCallParams: [] })
-  for (const r of results) {
-    res.ethCallParams = res.ethCallParams.concat(r.ethCallParams)
-  }
-  return res
 }
