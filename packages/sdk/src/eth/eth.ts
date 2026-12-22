@@ -223,7 +223,7 @@ export class FormattedLog implements LogParams {
   }
 }
 
-export class TypedEvent<TArgsArray extends Array<any> = any, TArgsObject = any> extends FormattedLog {
+export class TypedEvent<_TArgsArray extends Array<any> = any, TArgsObject = any> extends FormattedLog {
   constructor(
     readonly log: FormattedLog,
     readonly name: string,
@@ -514,7 +514,7 @@ export function formatRichBlock(block: RichBlock): RichBlock {
   return new FormattedBlock(block)
 }
 
-export interface TypedCallTrace<TArgsArray extends Array<any> = any, TArgsObject = any> extends Trace {
+export interface TypedCallTrace<_TArgsArray extends Array<any> = any, TArgsObject = any> extends Trace {
   args: TArgsObject & IResult
   name: string
   functionSignature: string

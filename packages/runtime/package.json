@@ -51,7 +51,7 @@
   "devDependencies": {
     "@commander-js/extra-typings": "^15.0.0",
     "@types/fs-extra": "^11.0.4",
-    "tsdown": "^0.22.3"
+    "tsdown": "^0.23.10"
   },
   "engines": {
     "node": ">=26"

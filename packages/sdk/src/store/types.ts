@@ -16,7 +16,7 @@ export type BigInt = bigint
 
 export type ValueType = String | Int | Int8 | Float | Boolean | Timestamp | Bytes | BigInt | BigDecimal | null
 
-export abstract class UpdateOp<T> {}
+export abstract class UpdateOp<_T> {}
 
 export class AddOp<T> extends UpdateOp<T> {
   constructor(readonly value: T) {

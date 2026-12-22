@@ -20,7 +20,7 @@ const start = Date.now()
 
 for (let i = 0; i < 10; i++) {
   for (const raw of raws) {
-    const x = JSON.parse(new TextDecoder().decode(raw))
+    JSON.parse(new TextDecoder().decode(raw))
   }
 }
 

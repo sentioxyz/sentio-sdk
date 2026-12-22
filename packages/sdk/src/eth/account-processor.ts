@@ -1,4 +1,4 @@
-import { ERC20__factory, ERC721__factory } from './builtin/internal/index.js'
+import { ERC20__factory } from './builtin/internal/index.js'
 import {
   AddressType,
   type EthFetchConfig,
@@ -25,7 +25,6 @@ import { EthChainId } from '@sentio/chain'
 import { getHandlerName, proxyProcessor } from '../utils/metrics.js'
 
 const ERC20_INTERFACE = ERC20__factory.createInterface()
-const ERC721_INTERFACE = ERC721__factory.createInterface()
 
 export class AccountProcessor {
   config: AccountBindOptions

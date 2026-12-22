@@ -20,13 +20,6 @@ describe('Test Database', () => {
     assert.strictEqual(JSON.stringify(a._data), JSON.stringify(b._data))
   }
 
-  function expectListEntityEqual(a: any[], b: any[]) {
-    assert.deepEqual(
-      a.map((e) => e._data),
-      b.map((e) => e._data)
-    )
-  }
-
   it(
     'should upsert to database',
     withStoreContext(storeContext, async () => {

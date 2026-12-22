@@ -71,7 +71,7 @@ export default class EthersSentio extends Ethers.default {
   override afterRun(): FileDescription[] {
     const commonPath = join('internal', 'common.ts')
     const files = super.afterRun()
-    for (const [idx, file] of files.entries()) {
+    for (const file of files) {
       if (file.path.endsWith('__factory.ts')) {
         file.contents =
           `// @ts-nocheck

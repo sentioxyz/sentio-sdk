@@ -31,7 +31,7 @@ const vol = Gauge.register('x2y2_vol', {
   // },
 })
 
-const exporter = Exporter.register('x2y2', 'x2y2_mint')
+Exporter.register('x2y2', 'x2y2_mint')
 
 TokenDistributorProcessor.bind({ address: '0xB329e39Ebefd16f40d38f07643652cE17Ca5Bac1' }).onTimeInterval(
   async (_, ctx) => {

@@ -466,15 +466,6 @@ function formatOutput(data: unknown) {
   return JSON.stringify(data, null, 2)
 }
 
-function formatRuleLine(rule: Record<string, unknown>) {
-  const id = asString(rule.id) ?? '<rule>'
-  const alertType = asString(rule.alertType) ?? 'UNKNOWN'
-  const state = asString(rule.state) ?? 'UNKNOWN'
-  const subject = asString(rule.subject) ?? ''
-  const mute = typeof rule.mute === 'boolean' ? (rule.mute ? ' muted' : '') : ''
-  return `- ${id} [${alertType}] state=${state}${mute}${subject ? ` subject="${subject}"` : ''}`
-}
-
 function formatRuleBlock(rule: Record<string, unknown>) {
   const title = asString(rule.subject) ?? asString(rule.group) ?? asString(rule.id) ?? '<rule>'
   const id = asString(rule.id) ?? '<rule>'

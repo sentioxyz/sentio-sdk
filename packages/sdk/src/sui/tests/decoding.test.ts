@@ -102,11 +102,7 @@ describe('Test Sui Example', () => {
     )
     expect(res.length).eq(objects.length)
 
-    const decodedObjects = await coder.getDynamicFields(
-      objects as any,
-      BUILTIN_TYPES.U64_TYPE,
-      single_collateral.PortfolioVault.type()
-    )
+    await coder.getDynamicFields(objects as any, BUILTIN_TYPES.U64_TYPE, single_collateral.PortfolioVault.type())
     expect(res.length).eq(1)
     // console.log(decodedObjects)
   })

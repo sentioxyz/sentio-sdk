@@ -15,8 +15,6 @@ import { ConnectError, Code } from '@connectrpc/connect'
 import { PartitionHandlerManager } from '../core/index.js'
 import { HandlerRegister } from '../core/handler-register.js'
 
-import { SuiChainId } from '@sentio/chain'
-import { SuiContext } from './context.js'
 import { SuiPluginPart } from './sui-plugin-part.js'
 import { IotaPluginPart } from '../iota/iota-plugin-part.js'
 
@@ -207,5 +205,3 @@ export class SuiPlugin extends Plugin {
 }
 
 PluginManager.INSTANCE.register(new SuiPlugin())
-
-const NoopContext = new SuiContext('', SuiChainId.SUI_MAINNET, '', new Date(), 0n, {} as any, 0, {})

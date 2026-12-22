@@ -21,15 +21,6 @@ class MockProduct {
   price!: number
 }
 
-class MockOrder {
-  constructor(data: Partial<MockOrder>) {
-    Object.assign(this, data)
-  }
-  id!: string
-  userId!: string
-  total!: number
-}
-
 describe('mergeSchemas', () => {
   it('should merge single schema correctly', () => {
     const schema = {
