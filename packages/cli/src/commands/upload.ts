@@ -440,7 +440,15 @@ async function createProject(options: YamlProjectConfig, auth: Auth, type?: stri
     headers: {
       ...auth
     },
-    body: JSON.stringify({ slug, ownerName, visibility: 'PRIVATE', type, sentioNetwork: !!options.sentioNetwork })
+    // The API takes the Project.Type enum name (SENTIO, SUBGRAPH, ACTION); sentio.yaml spells it in lower case,
+    // and the server ignores a name it does not recognize, creating a SENTIO project instead
+    body: JSON.stringify({
+      slug,
+      ownerName,
+      visibility: 'PRIVATE',
+      type: type?.toUpperCase(),
+      sentioNetwork: !!options.sentioNetwork
+    })
   })
 }
 
@@ -485,10 +493,6 @@ export async function createProjectPrompt(
     rl.question(`Project not found, do you want to create it and continue the uploading process? (yes/no) `, resolve)
   )
   if (['y', 'yes'].includes(answer.toLowerCase())) {
-    if (!type && options.type == 'action') {
-      type = 'ACTION'
-    }
-
     rl.close()
     return await create()
   } else if (['n', 'no'].includes(answer.toLowerCase())) {
